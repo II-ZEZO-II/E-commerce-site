@@ -1,0 +1,174 @@
+<section>
+  <div class="max-w-6xl py-10 mx-auto">
+    <!-- ? ------------- header information  -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <span
+            class="bg-emerald-500 text-white w-9 h-9 flex items-center justify-center rounded-md text-lg"
+          >
+            <i class="fa-solid fa-receipt"></i>
+          </span>
+          Complete Your Order
+        </h1>
+        <p class="text-gray-500 mt-1">Review your items and complete your purchase</p>
+      </div>
+      <a
+        routerLink="/cart"
+        class="text-emerald-600 hover:text-emerald-800 font-medium flex items-center gap-2 transition-colors"
+      >
+        <i class="fa-solid fa-arrow-left-long"></i>
+        Back to Cart
+      </a>
+    </div>
+
+    <!-- ? ------------- Form   -->
+    <div class="space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-6">
+          <form class="space-y-5" [formGroup]="shippingAddressForm" (ngSubmit)="submitOrder()">
+            <div>
+              <!-- city  -->
+              <div>
+                <label for="city" class="block text-sm font-medium text-gray-700 mb-1.5"
+                  >City</label
+                >
+                <div class="relative">
+                  <i
+                    class="fa-solid fa-city text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+                  ></i>
+                  <input
+                    [ngClass]="{
+                      'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                        shippingAddressForm.get('city')?.invalid &&
+                        shippingAddressForm.get('city')?.touched,
+
+                      'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                        shippingAddressForm.get('city')?.valid &&
+                        shippingAddressForm.get('city')?.touched,
+                    }"
+                    formControlName="city"
+                    type="text"
+                    id="city"
+                    class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+                    placeholder="e.g. Cairo, Alexandria, Giza"
+                  />
+                </div>
+                <!-- error mess -->
+                @if (
+                  shippingAddressForm.get('city')?.touched &&
+                  shippingAddressForm.get('city')?.invalid
+                ) {
+                  <div class="text-sm text-red-500 space-y-1">
+                    @if (shippingAddressForm.get('city')?.getError('required')) {
+                      <p>City is required</p>
+                    }
+
+                    @if (shippingAddressForm.get('city')?.getError('minlength')) {
+                      <p>City must be at least 3 characters</p>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Street Address   -->
+              <div>
+                <label for="address" class="block text-sm font-medium text-gray-700 mb-1.5"
+                  >Street Address</label
+                >
+                <div class="relative">
+                  <i class="fa-solid fa-location-dot text-gray-400 absolute left-4 top-3.5"></i>
+                  <textarea
+                    [ngClass]="{
+                      'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                        shippingAddressForm.get('details')?.invalid &&
+                        shippingAddressForm.get('details')?.touched,
+
+                      'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                        shippingAddressForm.get('details')?.valid &&
+                        shippingAddressForm.get('details')?.touched,
+                    }"
+                    formControlName="details"
+                    id="address"
+                    rows="3"
+                    class="w-full max-h-40 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition pl-11 pr-4 py-2.5 mt-1"
+                    placeholder="Street name, building number, floor, apartment..."
+                    required
+                  ></textarea>
+                </div>
+                <!-- error mess -->
+                @if (
+                  shippingAddressForm.get('details')?.touched &&
+                  shippingAddressForm.get('details')?.invalid
+                ) {
+                  <div class="mt-2 text-sm text-red-500 space-y-1">
+                    @if (shippingAddressForm.get('details')?.getError('required')) {
+                      <p>Address is required</p>
+                    }
+
+                    @if (shippingAddressForm.get('details')?.getError('minlength')) {
+                      <p>Address must be at least 5 characters</p>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- phone  -->
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1.5"
+                  >Phone Number</label
+                >
+                <div class="relative">
+                  <i class="fa-solid fa-phone text-gray-400 absolute left-4 top-3.5"></i>
+                  <input
+                    [ngClass]="{
+                      'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                        shippingAddressForm.get('phone')?.invalid &&
+                        shippingAddressForm.get('phone')?.touched,
+
+                      'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                        shippingAddressForm.get('phone')?.valid &&
+                        shippingAddressForm.get('phone')?.touched,
+                    }"
+                    formControlName="phone"
+                    type="tel"
+                    id="phone"
+                    class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+                    placeholder="01xxxxxxxxx"
+                    required
+                  />
+                </div>
+                <!-- error mess -->
+                @if (
+                  shippingAddressForm.get('phone')?.touched &&
+                  shippingAddressForm.get('phone')?.invalid
+                ) {
+                  <div class="mt-2 text-sm text-red-500 space-y-1">
+                    @if (shippingAddressForm.get('phone')?.getError('required')) {
+                      <p>Phone number is required</p>
+                    }
+
+                    @if (shippingAddressForm.get('phone')?.getError('pattern')) {
+                      <p>Please enter a valid Egyptian phone number</p>
+                    }
+                  </div>
+                }
+              </div>
+
+              <button
+                type="submit"
+                class="group mt-5 cursor-pointer relative flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-lg font-bold text-white shadow-lg transition-all duration-300 hover:bg-emerald-700 hover:shadow-xl focus:ring-4 focus:ring-green-300 active:scale-[0.98]"
+              >
+                <i
+                  class="fa-solid fa-shield-halved text-white transition-transform group-hover:scale-110"
+                ></i>
+
+                <span>Proceed to Payment</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<div
+  class="sectionTitle bg-linear-to-br from-emerald-600 via-emerald-500 to-emerald-400 text-white"
+>
+  <div class="container mx-auto px-4 py-10 sm:py-14">
+    <div class="flex items-center gap-2 text-sm text-white/70 mb-6 flex-wrap">
+      <a routerLink="/home" class="hover:text-white transition-colors">Home</a>
+      <span class="text-white/40">/</span>
+      <p class="text-white font-medium">All Products</p>
+    </div>
+    <div class="flex items-center gap-5">
+      <div
+        class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30"
+      >
+        <i class="fa-solid fa-box fa-box-open text-3xl"></i>
+      </div>
+      <div>
+        <p class="text-3xl sm:text-4xl font-bold tracking-tight">All Products</p>
+        <p class="text-white/80 mt-1">Explore our complete product collection</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sectionContent container mx-auto px-4 py-8">
+  <div class="mb-6 text-sm text-gray-500">
+    <p>
+      Showing <span>{{ products().length }}</span> products
+    </p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+    @for (product of products(); track product._id) {
+      <app-product-card
+      [product]="product"
+      (addToCartEvent)="addToCart($event)"
+      (addToFavEvent)="addToFavourites($event)"
+      (viewProductEvent)="showProduct($event)"
+    />
+    }
+  </div>
+</div>

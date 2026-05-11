@@ -1,0 +1,236 @@
+<div class="title mb-6 flex flex-row justify-between items-center">
+  <div>
+    <p class="text-xl font-bold text-gray-900">My Addresses</p>
+    <p class="text-gray-500 text-sm mt-1">Manage your saved delivery addresses</p>
+  </div>
+  <button
+    (click)="openModal()"
+    class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-600/25"
+  >
+    <i class="fa-solid fa-plus"></i> Add Address
+  </button>
+</div>
+
+<div class="box bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+  @if (addresses().length > 0) {
+    @for (address of addresses(); track address._id) {
+      <div
+        class="bg-gray-50 rounded-2xl border border-gray-200 shadow-sm mx-5 my-5 p-5 flex flex-row justify-between items-center"
+      >
+        <div class="leftSide flex flex-col">
+          <p class="font-bold text-xl text-black">{{ address.name }}</p>
+          <p class="text-gray-500">{{ address.city }}</p>
+          <div class="flex flex-row mt-2">
+            <div class="bg-emerald-200 rounded-md size-7 flex items-center justify-center me-2">
+              <i class="fa-solid fa-location-dot text-emerald-800"></i>
+            </div>
+            <span>{{ address.details }}</span>
+          </div>
+          @if (address.phone) {
+            <div class="flex flex-row mt-2">
+              <div class="bg-blue-200 rounded-md size-7 flex items-center justify-center me-2">
+                <i class="fa-solid fa-phone text-blue-800"></i>
+              </div>
+              <span>{{ address.phone }}</span>
+            </div>
+          }
+        </div>
+        <div class="rightSide flex flex-col">
+          <button
+            (click)="deleteAddress(address._id)"
+            class="cursor-pointer bg-red-200 p-2 rounded-lg text-white hover:text-red-700 hover:bg-red-300 hover:scale-105 transition-all duration-200"
+          >
+            @if (deletingId() === address._id) {
+              <i class="fa-solid fa-spin fa-spinner"></i>
+              Deleting Address
+            } @else {
+              <i class="fa-solid fa-trash"></i>
+              Delete Address
+            }
+          </button>
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-5">
+        <i class="fa-solid fa-location-dot text-3xl text-gray-400"></i>
+      </div>
+      <p class="text-lg font-bold text-gray-900 mb-2">No Addresses Yet</p>
+      <p class="text-gray-500 mb-6 max-w-sm mx-auto">
+        Add your first delivery address to make checkout faster and easier.
+      </p>
+      <button
+        (click)="openModal()"
+        class="cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors shadow-lg shadow-emerald-600/25"
+      >
+        <i class="fa-solid fa-plus"></i> Add Your First Address
+      </button>
+    </div>
+  }
+</div>
+
+@if (modal()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+
+    <!-- Modal Box -->
+    <div class="relative bg-white w-full max-w-lg rounded-2xl shadow-xl p-6 z-10">
+      <!-- Header -->
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-xl font-semibold">Add New Address</h2>
+        <button (click)="closeModal()" class="text-gray-500 hover:text-black cursor-pointer">
+          <i class="fa-solid fa-x"></i>
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="addressForm" (ngSubmit)="addAddress()" class="space-y-4">
+        <!-- Address Name -->
+        <div>
+          <label class="text-sm text-gray-600">Address Name</label>
+          <input
+            formControlName="name"
+            type="text"
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                addressForm.get('name')?.invalid && addressForm.get('name')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                addressForm.get('name')?.valid && addressForm.get('name')?.touched,
+            }"
+            class="w-full rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition p-2 mt-1"
+            placeholder="e.g. Home, Office"
+            name="addressName"
+          />
+          <!-- error mess -->
+          @if (addressForm.get('name')?.touched && addressForm.get('name')?.invalid) {
+            <div class="mt-1 text-sm text-red-500 space-y-1">
+              @if (addressForm.get('name')?.getError('required')) {
+                <p>Address name is required</p>
+              }
+
+              @if (addressForm.get('name')?.getError('minlength')) {
+                <p>Address name must be at least 3 characters</p>
+              }
+
+              @if (addressForm.get('name')?.getError('maxlength')) {
+                <p>Address name can't exceed 30 characters</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Full Address -->
+        <div>
+          <label class="text-sm text-gray-600">Full Address</label>
+          <textarea
+            formControlName="details"
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                addressForm.get('details')?.invalid && addressForm.get('details')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                addressForm.get('details')?.valid && addressForm.get('details')?.touched,
+            }"
+            class="w-full max-h-40 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition p-2 mt-1"
+            placeholder="Street, building, apartment..."
+            name="fullAddress"
+          ></textarea>
+          <!-- error mess -->
+          @if (addressForm.get('details')?.touched && addressForm.get('details')?.invalid) {
+            <div class="mt-1 text-sm text-red-500 space-y-1">
+              @if (addressForm.get('details')?.getError('required')) {
+                <p>Address details are required</p>
+              }
+
+              @if (addressForm.get('details')?.getError('minlength')) {
+                <p>Address must be at least 3 characters</p>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Phone + City -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-sm text-gray-600">Phone Number</label>
+            <input
+              formControlName="phone"
+              type="text"
+              [ngClass]="{
+                'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                  addressForm.get('phone')?.invalid && addressForm.get('phone')?.touched,
+
+                'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                  addressForm.get('phone')?.valid && addressForm.get('phone')?.touched,
+              }"
+              class="w-full rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition p-2 mt-1"
+              placeholder="01xxxxxxxxx"
+              name="phone"
+            />
+            <!-- error mess -->
+            @if (addressForm.get('phone')?.touched && addressForm.get('phone')?.invalid) {
+              <div class="mt-1 text-sm text-red-500 space-y-1">
+                @if (addressForm.get('phone')?.getError('pattern')) {
+                  <p>Please enter a valid Egyptian phone number</p>
+                }@else if (addressForm.get('phone')?.getError('required')) {
+                <p>Phone Number is required</p>
+              }
+              </div>
+            }
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-600">City</label>
+            <input
+              formControlName="city"
+              type="text"
+              [ngClass]="{
+                'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                  addressForm.get('city')?.invalid && addressForm.get('city')?.touched,
+
+                'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                  addressForm.get('city')?.valid && addressForm.get('city')?.touched,
+              }"
+              class="w-full rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition p-2 mt-1"
+              placeholder="Cairo"
+              name="city"
+            />
+            <!-- error mess -->
+            @if (addressForm.get('city')?.touched && addressForm.get('city')?.invalid) {
+              <div class="mt-1 text-sm text-red-500 space-y-1">
+                @if (addressForm.get('city')?.getError('minlength')) {
+                  <p>City must be at least 3 characters</p>
+                }
+
+                @if (addressForm.get('city')?.getError('maxlength')) {
+                  <p>City can't exceed 15 characters</p>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 pt-4">
+          <button
+            (click)="closeModal()"
+            type="button"
+            class="w-full bg-gray-100 rounded-lg py-2 cursor-pointer"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="cursor-pointer w-full bg-green-600 text-white rounded-lg py-2 hover:bg-green-700"
+          >
+            Add Address
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

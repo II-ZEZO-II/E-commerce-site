@@ -1,0 +1,295 @@
+<section
+  class="grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 flex flex-col lg:flex-row gap-12 lg:gap-20"
+>
+  <!-- !---------------------------------- Left Side  !---------------------------------- -->
+  <div class="w-full lg:w-1/2 space-y-10">
+    <h1 class="text-4xl font-bold text-slate-800 tracking-tight mb-4">
+      Welcome to <span class="text-green-600">FreshCart</span>
+    </h1>
+    <p class="text-lg text-gray-600 leading-relaxed max-w-lg">
+      Join thousands of happy customers who enjoy fresh groceries delivered right to their doorstep.
+    </p>
+
+    <ul class="space-y-6">
+      <li class="flex items-start gap-4">
+        <div
+          class="size-12 rounded-full bg-green-100 text-green-600 grid place-items-center shrink-0"
+        >
+          <i class="fa-solid fa-star text-lg" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-gray-800">Premium Quality</h3>
+          <p class="text-sm text-gray-600 mt-1">
+            Premium quality products sourced from trusted suppliers.
+          </p>
+        </div>
+      </li>
+      <li class="flex items-start gap-4">
+        <div
+          class="size-12 rounded-full bg-green-100 text-green-600 grid place-items-center shrink-0"
+        >
+          <i class="fa-solid fa-truck-fast text-lg" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-gray-800">Fast Delivery</h3>
+          <p class="text-sm text-gray-600 mt-1">Same-day delivery available in most areas</p>
+        </div>
+      </li>
+      <li class="flex items-start gap-4">
+        <div
+          class="size-12 rounded-full bg-green-100 text-green-600 grid place-items-center shrink-0"
+        >
+          <i class="fa-solid fa-shield-halved text-lg" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-semibold text-gray-800">Secure Shopping</h3>
+          <p class="text-sm text-gray-600 mt-1">Your data and payments are completely secure</p>
+        </div>
+      </li>
+    </ul>
+
+    <figure class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 relative">
+      <figcaption class="flex items-center gap-3 mb-3">
+        <img
+          src="https://i.pravatar.cc/150?img=47"
+          alt="Portrait of Sarah Johnson"
+          class="size-10 rounded-full object-cover"
+        />
+        <div>
+          <h4 class="text-sm font-semibold text-gray-800">Sarah Johnson</h4>
+          <div class="text-yellow-400 text-xs flex gap-0.5" aria-label="5 out of 5 stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+        </div>
+      </figcaption>
+      <blockquote class="text-sm text-gray-600 italic leading-relaxed">
+        "FreshCart has transformed my shopping experience. The quality of the products is
+        outstanding, and the delivery is always on time. Highly recommend!"
+      </blockquote>
+    </figure>
+  </div>
+
+  <!-- !---------------------------------- Right Side  !---------------------------------- -->
+  <div
+    class="w-full lg:w-1/2 max-w-lg mx-auto lg:mx-0 bg-white rounded-2xl shadow-xl shadow-black/5 border border-gray-100 p-8 sm:p-10"
+  >
+    <div class="text-center mb-8">
+      <h2 class="text-2xl font-bold text-slate-800">Create Your Account</h2>
+      <p class="text-sm text-gray-500 mt-2">Start your fresh journey with us today</p>
+    </div>
+
+    <form class="space-y-4" [formGroup]="registerForm" (ngSubmit)="submitForm()">
+      <div>
+        <label for="fullName" class="block text-sm text-gray-600 mb-1.5">Name*</label>
+        <div class="relative">
+          <i class="fa-solid fa-user text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                registerForm.get('name')?.invalid && registerForm.get('name')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                registerForm.get('name')?.valid && registerForm.get('name')?.touched,
+            }"
+            formControlName="name"
+            id="fullName"
+            type="text"
+            autocomplete="name"
+            placeholder="Ali"
+            class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+          />
+        </div>
+        <!-- error messages -->
+        @if (registerForm.get('name')?.errors && registerForm.get('name')?.touched) {
+          <div class="mt-1 mb-3 flex items-center">
+            @if (registerForm.get('name')?.hasError('required')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>name is required
+              </p>
+            } @else if (registerForm.get('name')?.hasError('minlength')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>enter atleast 3 characters
+              </p>
+            } @else if (registerForm.get('name')?.hasError('maxlength')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>name cannot exceed 30 characters
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm text-gray-600 mb-1.5">Email*</label>
+        <div class="relative">
+          <i
+            class="fa-solid fa-envelope text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"
+          ></i>
+          <input
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                registerForm.get('email')?.invalid && registerForm.get('email')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                registerForm.get('email')?.valid && registerForm.get('email')?.touched,
+            }"
+            formControlName="email"
+            id="email"
+            type="email"
+            autocomplete="email"
+            placeholder="ali@example.com"
+            class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+          />
+        </div>
+        <!-- error messages -->
+        @if (registerForm.get('email')?.errors && registerForm.get('email')?.touched) {
+          <div class="mt-1 mb-3 flex items-center">
+            @if (registerForm.get('email')?.hasError('required')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>email is required
+              </p>
+            } @else if (registerForm.get('email')?.hasError('email')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>enter a vaild email
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm text-gray-600 mb-1.5">Password*</label>
+        <div class="relative">
+          <i class="fa-solid fa-key text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                registerForm.get('password')?.invalid && registerForm.get('password')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                registerForm.get('password')?.valid && registerForm.get('password')?.touched,
+            }"
+            formControlName="password"
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="create a strong password"
+            class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition mb-2"
+          />
+        </div>
+        <!-- error messages -->
+        @if (registerForm.get('password')?.errors && registerForm.get('password')?.touched) {
+          <div class="mt-1 mb-3 flex items-center">
+            @if (registerForm.get('password')?.hasError('required')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>password is required
+              </p>
+            } @else if (registerForm.get('password')?.hasError('pattern')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>enter atleast one special
+                character,lowerCase character, upperCase character, and a number
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <label for="confirmPassword" class="block text-sm text-gray-600 mb-1.5"
+          >Confirm Password*</label
+        >
+        <div class="relative">
+          <i class="fa-solid fa-key text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                registerForm.get('rePassword')?.invalid && registerForm.get('rePassword')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                registerForm.get('rePassword')?.valid && registerForm.get('rePassword')?.touched,
+            }"
+            formControlName="rePassword"
+            id="confirmPassword"
+            type="password"
+            autocomplete="new-password"
+            placeholder="confirm your password"
+            class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+          />
+        </div>
+        <!-- error messages -->
+        @if (registerForm.get('rePassword')?.errors && registerForm.get('rePassword')?.touched) {
+          <div class="mt-1 mb-3 flex items-center">
+            @if (registerForm.get('rePassword')?.hasError('required')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>rePassword is required
+              </p>
+            } @else if (registerForm.get('rePassword')?.hasError('pattern')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>enter atleast one special
+                character,lowerCase character, upperCase character, and a number
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <label for="phone" class="block text-sm text-gray-600 mb-1.5">Phone Number*</label>
+        <div class="relative">
+          <i class="fa-solid fa-phone text-gray-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            [ngClass]="{
+              'border-red-500! focus:ring-red-500! focus:border-red-500!':
+                registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched,
+
+              'border-green-500! focus:ring-green-500! focus:border-green-500!':
+                registerForm.get('phone')?.valid && registerForm.get('phone')?.touched,
+            }"
+            formControlName="phone"
+            id="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="+20 123 456 7890"
+            class="w-full pl-11 pr-4 py-2.5 rounded-lg border border-gray-200 outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600 text-sm text-gray-800 placeholder:text-gray-400 transition"
+          />
+        </div>
+        <!-- error messages -->
+        @if (registerForm.get('phone')?.errors && registerForm.get('phone')?.touched) {
+          <div class="mt-1 mb-3 flex items-center">
+            @if (registerForm.get('phone')?.hasError('required')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>phone number is required
+              </p>
+            } @else if (registerForm.get('phone')?.hasError('pattern')) {
+              <p class="text-red-500">
+                <i class="fa-solid fa-exclamation fa-beat-fade"></i>enter a vaild egyptian number
+              </p>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="pt-2">
+        <button
+          type="submit"
+          class="w-full cursor-pointer bg-green-600 hover:bg-green-700 text-white font-medium py-3 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+        >
+          @if (signingUp()) {
+            <i class="fa-solid fa-spin fa-spinner"></i> Creating Account
+          } @else {
+            <span><i class="fa-solid fa-user-plus"></i> Create My Account</span>
+          }
+        </button>
+      </div>
+    </form>
+
+    <p class="text-center text-sm text-gray-600 mt-8">
+      Already have an account?
+      <a routerLink="/login" class="text-green-600 font-medium hover:underline">Sign In</a>
+    </p>
+  </div>
+</section>

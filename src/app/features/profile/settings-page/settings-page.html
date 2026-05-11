@@ -1,0 +1,244 @@
+<div class="title mb-6">
+  <p class="text-xl font-bold text-gray-900">Account Settings</p>
+  <p class="text-gray-500 text-sm mt-1">Update your profile information and change your email</p>
+</div>
+
+<div class="box bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+  <div class="p-6 sm:p-8 border-b border-gray-100">
+    <div class="title flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center">
+        <i class="fa-solid fa-user text-2xl text-emerald-600"></i>
+      </div>
+      <div>
+        <p class="font-bold text-gray-900">Profile Information</p>
+        <p class="text-sm text-gray-500">Update your personal details</p>
+      </div>
+    </div>
+    <form class="space-y-5" [formGroup]="dataForm" (ngSubmit)="updateData()">
+      <div>
+        <label>Full Name</label>
+        <input
+          type="text"
+          formControlName="name"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              dataForm.get('name')?.invalid && dataForm.get('name')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              dataForm.get('name')?.valid && dataForm.get('name')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="Enter Your Name"
+        />
+        <!-- error mess -->
+        @if (dataForm.get('name')?.touched && dataForm.get('name')?.invalid) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (dataForm.get('name')?.errors?.['required']) {
+              <div>Name is required.</div>
+            }
+            @if (dataForm.get('name')?.errors?.['minlength']) {
+              <div>Name must be at least 3 characters.</div>
+            }
+            @if (dataForm.get('name')?.errors?.['maxlength']) {
+              <div>Name cannot exceed 30 characters.</div>
+            }
+          </div>
+        }
+      </div>
+      <div>
+        <label>Email Address</label>
+        <input
+          type="email"
+          formControlName="email"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              dataForm.get('email')?.invalid && dataForm.get('email')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              dataForm.get('email')?.valid && dataForm.get('email')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="Enter Your Email Address"
+        />
+        <!-- error mess -->
+        @if (dataForm.get('email')?.touched && dataForm.get('email')?.invalid) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (dataForm.get('email')?.errors?.['required']) {
+              <div>Email is required.</div>
+            }
+            @if (dataForm.get('email')?.errors?.['email']) {
+              <div>Please enter a valid email address.</div>
+            }
+          </div>
+        }
+      </div>
+      <div>
+        <label>Phone number</label>
+        <input
+          type="text"
+          formControlName="phone"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              dataForm.get('phone')?.invalid && dataForm.get('phone')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              dataForm.get('phone')?.valid && dataForm.get('phone')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="01xxxxxxxxx"
+        />
+        <!-- error mess -->
+        @if (dataForm.get('phone')?.touched && dataForm.get('phone')?.invalid) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (dataForm.get('phone')?.errors?.['required']) {
+              <div>Phone number is required.</div>
+            }
+            @if (dataForm.get('phone')?.errors?.['pattern']) {
+              <div>Phone must be a valid Egyptian number (01xxxxxxxxx).</div>
+            }
+          </div>
+        }
+      </div>
+      <div class="pt-4">
+        <button
+          class="cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors disabled:opacity-50 shadow-lg shadow-emerald-600/25"
+          type="submit"
+        >
+          <i class="fa-solid fa-floppy-disk text-white"></i> Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="p-6 sm:p-8 bg-gray-50">
+    <p class="font-bold text-gray-900 mb-4">Account Information</p>
+    <div class="text-sm">
+      <div class="flex items-center justify-between">
+        <p class="text-gray-500">User Id</p>
+        <span class="font-mono text-gray-700">{{ userId() }}</span>
+      </div>
+      <div class="flex items-center justify-between">
+        <p class="text-gray-500">Role</p>
+        <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-700 font-medium capitalize">{{
+          userRole()
+        }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="box bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden mt-6">
+  <div class="p-6 sm:p-8 border-b border-gray-100">
+    <div class="title flex items-center gap-4 mb-6">
+      <div class="w-14 h-14 rounded-2xl bg-yellow-100 flex items-center justify-center">
+        <i class="fa-solid fa-lock text-2xl text-yellow-600"></i>
+      </div>
+      <div>
+        <p class="font-bold text-gray-900">Change Password</p>
+        <p class="text-sm text-gray-500">Update your account password</p>
+      </div>
+    </div>
+    <form class="space-y-5" [formGroup]="passwordForm" (ngSubmit)="updatePassword()">
+      <div>
+        <label>Current Password</label>
+        <input
+          type="password"
+          formControlName="currentPassword"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              passwordForm.get('currentPassword')?.invalid &&
+              passwordForm.get('currentPassword')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              passwordForm.get('currentPassword')?.valid &&
+              passwordForm.get('currentPassword')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="Enter Your Your Current Password"
+        />
+        <!-- error mess -->
+        @if (
+          passwordForm.get('currentPassword')?.touched &&
+          passwordForm.get('currentPassword')?.invalid
+        ) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (passwordForm.get('currentPassword')?.errors?.['required']) {
+              <div>Current password is required.</div>
+            }
+            @if (passwordForm.get('currentPassword')?.errors?.['pattern']) {
+              <div>
+                Password must be 8+ chars with uppercase, lowercase, number, and special character.
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <div>
+        <label>New Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              passwordForm.get('password')?.invalid && passwordForm.get('password')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              passwordForm.get('password')?.valid && passwordForm.get('password')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="Enter Your New Password"
+        />
+        <!-- error mess -->
+        @if (passwordForm.get('password')?.touched && passwordForm.get('password')?.invalid) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (passwordForm.get('password')?.errors?.['required']) {
+              <div>New password is required.</div>
+            }
+            @if (passwordForm.get('password')?.errors?.['pattern']) {
+              <div>
+                Password must be 8+ chars with uppercase, lowercase, number, and special character.
+              </div>
+            }
+          </div>
+        }
+      </div>
+      <div>
+        <label>Confirm New Password</label>
+        <input
+          type="password"
+          formControlName="rePassword"
+          [ngClass]="{
+            'border-red-500! focus:ring-red-500! focus:border-red-500!':
+              passwordForm.get('rePassword')?.invalid && passwordForm.get('rePassword')?.touched,
+
+            'border-emerald-500! focus:ring-emerald-500! focus:border-emerald-500!':
+              passwordForm.get('rePassword')?.valid && passwordForm.get('rePassword')?.touched,
+          }"
+          class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
+          placeholder="Confirm Your New Password"
+        />
+        <!-- error mess -->
+        @if (passwordForm.get('rePassword')?.touched && passwordForm.get('rePassword')?.invalid) {
+          <div class="text-red-500 text-sm mt-1">
+            @if (passwordForm.get('rePassword')?.errors?.['required']) {
+              <div>Please confirm your password.</div>
+            }
+            @if (passwordForm.get('rePassword')?.errors?.['pattern']) {
+              <div>Password format is invalid.</div>
+            }
+          </div>
+        }
+      </div>
+      <div class="pt-4">
+        <button
+          class="cursor-pointer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-yellow-600 text-white font-semibold hover:bg-yellow-700 transition-colors disabled:opacity-50 shadow-lg shadow-yellow-600/25"
+          type="submit"
+        >
+          @if (updatingPass() === true) {
+            <i class="fa-solid fa-spin fa-spinner text-white"></i> Changing Password
+          } @else {
+            <i class="fa-solid fa-lock text-white"></i> Change Password
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

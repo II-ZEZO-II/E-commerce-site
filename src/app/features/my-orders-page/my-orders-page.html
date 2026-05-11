@@ -1,0 +1,214 @@
+<section>
+  <div class="container p-6">
+    <!-- !---------- Title  !----------  -->
+    <div class="mb-8">
+      <div class="flex items-center gap-3 text-3xl font-bold text-gray-900 mb-2">
+        <div class="bg-blue-500 text-white w-12 h-12 flex items-center justify-center rounded-xl">
+          <i class="fa-solid fa-box"></i>
+        </div>
+        <h1>Orders</h1>
+      </div>
+      <p class="text-gray-500 text-lg">
+        You have made <span class="font-bold text-blue-500">{{orders().length}} orders</span> for now
+      </p>
+    </div>
+
+    <div class="gap-8">
+      <!-- !---------------------- Left side  !---------------------- -->
+      <div class="lg:col-span-8 flex flex-col gap-5">
+        <!-- ?------------- item ?------------- -->
+        @for (order of orders(); track order._id) {
+          <div
+            class="bg-white rounded-2xl border transition-all duration-300 overflow-hidden border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200"
+          >
+            <div class="p-5 sm:p-6">
+              <div class="flex gap-5">
+                <!-- Image -->
+                <div class="relative shrink-0">
+                  <div
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-linear-to-br from-gray-50 to-white border border-gray-100 p-2.5 overflow-hidden"
+                  >
+                    <img
+                      [src]="order.cartItems[0].product.imageCover"
+                      class="w-full h-full object-contain"
+                      [alt]="order.cartItems[0].product.title"
+                    />
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <!-- Order Id -->
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div>
+                      <div>
+                        <div
+                          class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 rounded-lg mb-2"
+                        >
+                          <i class="fa-solid fa-clock text-xs text-amber-600"></i>
+                          <span class="text-xs font-semibold text-amber-600">Processing</span>
+                        </div>
+                      </div>
+                      <h3 class="font-bold text-gray-900 text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-hashtag text-xs text-gray-400"></i> {{ order.id }}
+                      </h3>
+                    </div>
+                    <div
+                      class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-gray-100"
+                    >
+                      <i class="fa-solid fa-money-bill text-gray-600"></i>
+                    </div>
+                  </div>
+                  <!-- order date -->
+                  <div class="flex flex-wrap items-center gap-3 text-sm text-gray-500 mb-4">
+                    <span class="flex items-center gap-1.5"
+                      ><i class="fa-solid fa-calendar-days text-xs text-gray-400"></i>
+                      {{ order.createdAt | date: 'MMM d,y' }}
+                    </span>
+                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    <span class="flex items-center gap-1.5"
+                      ><i class="fa-solid fa-box text-xs text-gray-400"></i>
+                      {{ order.cartItems.length }} items</span
+                    >
+                    <span class="w-1 h-1 rounded-full bg-gray-300"></span>
+                    <span class="flex items-center gap-1.5"
+                      ><i class="fa-solid fa-location-dot text-xs text-gray-400"></i>
+                      {{ order.shippingAddress.city }}</span
+                    >
+                  </div>
+                  <!-- order price / btn -->
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <span class="text-2xl font-bold text-gray-900">{{
+                        order.totalOrderPrice
+                      }}</span>
+                      <span class="text-sm font-medium text-gray-400 ml-1">EGP</span>
+                    </div>
+                    <button
+                      (click)="toggleAccordion(order._id)"
+                      [ngClass]="{
+                        'bg-gray-100! text-gray-700! hover:bg-gray-200!': expanded() === order._id,
+                      }"
+                      class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-blue-400 text-white hover:bg-blue-300"
+                    >
+                      {{ expanded() === order._id ? 'Hide' : 'Show' }}
+                      @if (expanded() === order._id) {
+                        <i class="fa-solid ml-2 fa-chevron-up"></i>
+                      } @else {
+                        <i class="fa-solid ml-2 fa-chevron-down"></i>
+                      }
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            @if (expanded() === order._id) {
+              <div class="border-t border-gray-100 bg-gray-50/50">
+                <div class="p-5 sm:p-6">
+                  <h4 class="font-semibold text-gray-900 text-sm flex items-center gap-2 mb-4">
+                    <div class="w-6 h-6 rounded-lg bg-emerald-100 flex items-center justify-center">
+                      <i class="fa-solid fa-receipt text-xs text-emerald-500"></i>
+                    </div>
+                    Order Items
+                  </h4>
+                  <div class="space-y-3">
+                    <!-- products -->
+                    @for (product of order.cartItems; track product._id) {
+                      <div
+                        class="flex items-center gap-4 p-4 bg-white rounded-xl border border-gray-100"
+                      >
+                        <div class="w-16 h-16 rounded-xl bg-gray-50 p-2 shrink-0">
+                          <img
+                            [src]="product.product.imageCover"
+                            class="w-full h-full object-contain"
+                            [alt]="product.product.title"
+                          />
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <p class="font-medium text-gray-900 truncate">
+                            {{ product.product.title }}
+                          </p>
+                          <p class="text-sm text-gray-500 mt-1">
+                            <span class="font-medium text-gray-700">{{ product.count }}</span> x
+                            {{ product.price }} EGP
+                          </p>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <p class="text-lg font-bold text-gray-900">
+                            {{ product.count * product.price }}
+                          </p>
+                          <p class="text-xs text-gray-400">EGP</p>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+                <div class="px-5 sm:px-6 pb-5 sm:pb-6 grid sm:grid-cols-2 gap-4">
+                  <!-- address Details -->
+                  <div class="p-4 bg-white rounded-xl border border-gray-100">
+                    <h4 class="font-semibold text-gray-900 text-sm flex items-center gap-2 mb-3">
+                      <div class="w-6 h-6 rounded-lg bg-blue-100 flex items-center justify-center">
+                        <i class="fa-solid fa-location-dot text-xs text-blue-600"></i>
+                      </div>
+                      Delivery Address
+                    </h4>
+                    <div class="space-y-2">
+                      <p class="font-medium text-gray-900">{{ order.shippingAddress.city }}</p>
+                      <p class="text-sm text-gray-600 leading-relaxed">
+                        {{ order.shippingAddress.details }}
+                      </p>
+                      <p class="text-sm text-gray-600 flex items-center gap-2 pt-1">
+                        <i class="fa-solid fa-phone text-xs text-gray-400"></i>
+                        {{ order.shippingAddress.phone }}
+                      </p>
+                    </div>
+                  </div>
+                  <!-- order Details -->
+                  <div class="p-4 rounded-xl bg-amber-100 border border-amber-200">
+                    <h4 class="font-semibold text-gray-900 text-sm flex items-center gap-2 mb-3">
+                      <div class="w-6 h-6 rounded-lg bg-amber-500 flex items-center justify-center">
+                        <i class="fa-solid fa-clock text-xs text-white"></i>
+                      </div>
+                      Order Summary
+                    </h4>
+                    <div class="space-y-2 text-sm">
+                      <div class="flex justify-between text-gray-600">
+                        <span>Subtotal</span>
+                        <span class="font-medium"
+                          >{{ order.taxPrice ? order.taxPrice : order.totalOrderPrice }} EGP</span
+                        >
+                      </div>
+                      <div class="flex justify-between text-gray-600">
+                        <span>Shipping</span>
+                        <span class="font-medium">{{
+                          order.shippingPrice ? order.shippingPrice : 'free'
+                        }}</span>
+                      </div>
+                      <hr class="border-gray-200/50 my-2" />
+                      <div class="flex justify-between pt-1">
+                        <span class="font-semibold text-gray-900">Total</span>
+                        <span class="font-bold text-lg text-gray-900"
+                          >{{ order.totalOrderPrice }} EGP</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Continue Shopping & clear all  -->
+
+        <div class="pt-4 mt-2">
+          <button
+            routerLink="/shop"
+            class="cursor-pointer text-blue-500 font-medium hover:underline flex items-center gap-2 focus:outline-hidden"
+          >
+            <i class="fa-solid fa-arrow-left-long"></i> Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
